@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.LogStep" Id="03da506a-eadd-4404-91b9-d9912734379c">
+      <LogMessage>Testplan</LogMessage>
+      <Severity>Info</Severity>
+      <Name Metadata="Step Name">Log Output TestPlan Reference Test</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="emb:ref@OpenTap.Plugins.BasicSteps.TestPlanReference" Id="536c4247-3a7c-485f-a8db-89f8bfdeefea">
+      <Filepath>RunProgram\DemoRef.TapPlan</Filepath>
+      <Hash>FD996B1023AD36B9</Hash>
+      <StepMapping />
+      <Name Metadata="Step Name">Test Plan Reference</Name>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+  </Package.Dependencies>
+</TestPlan>

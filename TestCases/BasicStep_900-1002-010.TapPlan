@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="f5f47a2a-dc1f-45d6-b3ae-0c2186d394fa">
+      <Message>Basic Demo: Pressing OK sets the verdict for this step to PASS, and pressing Cancel sets the verdict to FAIL.</Message>
+      <Title>Basic Demonstration</Title>
+      <Buttons>OkCancel</Buttons>
+      <PositiveAnswer>Pass</PositiveAnswer>
+      <NegativeAnswer>Fail</NegativeAnswer>
+      <UseTimeout>false</UseTimeout>
+      <Timeout>5</Timeout>
+      <DefaultAnswer>NotSet</DefaultAnswer>
+      <ShowPicture>false</ShowPicture>
+      <PictureSource />
+      <PictureDescription />
+      <Name Metadata="Step Name">Dialog</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="40cebf69-0289-44b0-b5a5-5592f2ee0c3a">
+      <DelaySecs>1</DelaySecs>
+      <Name Metadata="Step Name">Delay</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.LogStep" Id="cdc26ac9-7e48-48f9-ab2b-bad8a5b319ca">
+      <LogMessage>Example to send information on log file</LogMessage>
+      <Severity>Warning</Severity>
+      <Name Metadata="Step Name">Log Output</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.TimeGuardStep" Id="f79cd47d-0d6a-494c-a243-34c76bfc2ea6" OpenTap.Visibility="Visible">
+      <Timeout>5</Timeout>
+      <StopOnTimeout>false</StopOnTimeout>
+      <TimeoutVerdict>Inconclusive</TimeoutVerdict>
+      <Name Metadata="Step Name">Time Guard</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="7af77726-8ce1-4b66-917f-1ae4b619294b">
+          <Message>
+            <Base64>RHVlIHRvIFRpbWUgR3VhcmQgLCB5b3UgaGF2ZSBtYXhpbXVtIG9mIDUgc2Vjb25kcyANCnRvIHByZXNzIFllcyBvciBOby4gVGltZSBHdWFyZCBpcyBTZXQgdG8gVmVyZGljdD0gSW5jb25jbHVzaXZlIA==</Base64>
+          </Message>
+          <Title>Demo Time Guard</Title>
+          <Buttons>YesNo</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Fail</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>3</Timeout>
+          <DefaultAnswer>Inconclusive</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource>Examples\Pictures\Fixture.png</PictureSource>
+          <PictureDescription />
+          <Name Metadata="Step Name">Dialog Wait</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.LogStep" Id="613039ac-4897-4617-9a87-f71907a11f17">
+      <LogMessage>After Timeguard message</LogMessage>
+      <Severity>Info</Severity>
+      <Name Metadata="Step Name">Log after Timeguard</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="b54ecd86-eb88-4006-9513-cb5471526329">
+      <Message>Dialog with Picture, Timeout in 5 secs</Message>
+      <Title>Demo Time Guard</Title>
+      <Buttons>YesNo</Buttons>
+      <PositiveAnswer>Pass</PositiveAnswer>
+      <NegativeAnswer>Fail</NegativeAnswer>
+      <UseTimeout>true</UseTimeout>
+      <Timeout>5</Timeout>
+      <DefaultAnswer>Fail</DefaultAnswer>
+      <ShowPicture>true</ShowPicture>
+      <PictureSource>Examples\Pictures\Fixture.png</PictureSource>
+      <PictureDescription>Fixture Installation Pictures</PictureDescription>
+      <Name Metadata="Step Name">Dialog picture</Name>
+      <ChildTestSteps />
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.0+363a65a0" />
+  </Package.Dependencies>
+</TestPlan>

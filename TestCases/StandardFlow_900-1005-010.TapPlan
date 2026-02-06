@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.RepeatStep" Id="3ee466dd-4cb5-4993-b3b9-1d91535dc1f6" OpenTap.Visibility="Visible">
+      <Action>Until</Action>
+      <TargetStep>96d57c56-cb7c-4813-a092-e08a9986351b</TargetStep>
+      <TargetVerdict>Pass</TargetVerdict>
+      <Count>10</Count>
+      <Retry>true</Retry>
+      <ClearVerdict>true</ClearVerdict>
+      <MaxCount>
+        <Value>5</Value>
+        <IsEnabled>true</IsEnabled>
+      </MaxCount>
+      <Name Metadata="Step Name">Repeat</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="960fe8c5-a402-4541-aa3e-03d014165f00">
+          <DelaySecs>0.35</DelaySecs>
+          <Name Metadata="Step Name">Delay</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="96d57c56-cb7c-4813-a092-e08a9986351b">
+          <Application>C:\Windows\System32\cmd.exe</Application>
+          <Arguments>/C Random.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables>
+            <EnvironmentVariable>
+              <Name>Test_Flag</Name>
+              <Value>12345</Value>
+            </EnvironmentVariable>
+          </EnvironmentVariables>
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <LogHeader>
+            <Base64>TnVtYmVyIA==</Base64>
+          </LogHeader>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>\b(7|8|9)\b</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">
+            <Base64>IFJhbmRvbSBOdW1iZXI=</Base64>
+          </Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.IfStep" Id="58e2c115-cb21-4b32-a493-19342a2ab6fb" OpenTap.Visibility="Visible">
+      <InputVerdict>
+        <PropertyName>OpenTap.TestStep|Verdict</PropertyName>
+        <Step>3ee466dd-4cb5-4993-b3b9-1d91535dc1f6</Step>
+      </InputVerdict>
+      <TargetVerdict>Pass</TargetVerdict>
+      <Action>RunChildren</Action>
+      <Name Metadata="Step Name">
+        <Base64>SWYgVmVyZGljdCA=</Base64>
+      </Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="17391d7d-5680-446d-a500-ad9b07c18d22">
+          <Message>Button Yes No</Message>
+          <Title>Test Dialog</Title>
+          <Buttons>YesNo</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Fail</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">Dialog Yes</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+  </Package.Dependencies>
+</TestPlan>

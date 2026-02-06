@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="Keysight.OpenTap.Plugins.Csv.CsvSweep" Id="1a71c7d7-3fd3-4ef5-83e0-29a0192466e3" OpenTap.Visibility="Visible">
+      <CsvFile>RunProgram\test_data.csv</CsvFile>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Configuration \ Temperature</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Name Metadata="Step Name">CSV Sweep {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="1182bbba-677d-4fca-927c-6a84fb98b55b">
+          <DelaySecs>0.25</DelaySecs>
+          <Name Metadata="Step Name">Delay</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.SetTemperatureStep" Id="6afc73d7-a8fc-4a96-86ae-1bc2205fb72f">
+          <Chamber Source="OpenTap.InstrumentSettings">TEMP</Chamber>
+          <Temperature Parameter="Parameters \ Configuration \ Temperature" Scope="1a71c7d7-3fd3-4ef5-83e0-29a0192466e3">25</Temperature>
+          <Humidity>50</Humidity>
+          <Name Metadata="Step Name">Set Temperature</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>25</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="CSV" Version="^9.14.2+44a9bac5" />
+    <Package Name="Demonstration" Version="^9.1.0+e75b352b" />
+  </Package.Dependencies>
+</TestPlan>

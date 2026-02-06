@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="InterconnectIOBox.SelectSettingsStep" Id="7261f3fd-3ad3-47a6-bdc1-7dc1f98f9f33">
+      <SettingsFile>FIXT_COM_SPI_ADXL345.TapSettings</SettingsFile>
+      <AltPath></AltPath>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">TAP Settings Selector</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.GetSerialNumberStep" Id="a1dea399-ad28-4494-8758-63f0b6861642">
+      <ExpectedRegex>^[\w\d-]+$</ExpectedRegex>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Get Serial Number</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.OneWireDUTRead" Id="2104730a-fdb8-490b-8c57-ea03edcfd36f">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">1-Wire validation</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.RelayAction" Id="0923daa8-6201-4b3c-a4f4-e3e5d710cd5b">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <RelayLPR1>NoAction</RelayLPR1>
+      <RelayLPR2>NoAction</RelayLPR2>
+      <RelayHPR1>NoAction</RelayHPR1>
+      <RelaySSR1>NoAction</RelaySSR1>
+      <Relay5VDUT>Close_And_Read</Relay5VDUT>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Apply 5VDC to Fixture</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.SpiCfg" Id="61bc3dc3-c6e0-44ae-bfda-f4740e6656bf">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <SpiAct>Write_read</SpiAct>
+      <Enable>true</Enable>
+      <Disable>false</Disable>
+      <Baud>500000</Baud>
+      <SelectM>Mode3_CS0_CPOL1_CPHA1</SelectM>
+      <SelectCs>_5</SelectCs>
+      <SelectD>_8</SelectD>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Config</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="8285d467-aa77-4d7d-b8a6-271d1fedab61">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>read_test</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>0</WriteRegister>
+      <WriteData>0</WriteData>
+      <ReadRegister>128</ReadRegister>
+      <ExpectedRead>229</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Check Device ID</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="9008e6aa-2d3e-4830-a41a-22ea77c811ce">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>45</WriteRegister>
+      <WriteData>8</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write 0x2d</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="0afe7cec-c789-4650-b74c-3c1cf8cc6c12">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>44</WriteRegister>
+      <WriteData>10</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write 0x2c</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="1efd1904-1009-471b-9bcd-97a59f646918">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>30</WriteRegister>
+      <WriteData>0</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write 0x1e</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="39ff15ce-4a66-4a60-8862-420fedac0176">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>31</WriteRegister>
+      <WriteData>0</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write 0x1f</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="268fb676-501b-4c4a-a838-9fe659d14dfb">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>32</WriteRegister>
+      <WriteData>5</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write 0x20</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="aeb020fd-fada-4db2-8dbd-fdd154972434">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>read_test</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>30</WriteRegister>
+      <WriteData>0</WriteData>
+      <ReadRegister>158</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Read 0x1e</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="2b49040e-80ef-414a-8bc4-d9df3514f668">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>32</WriteRegister>
+      <WriteData>5</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Read 0x20</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.I2cSpiCom" Id="38855750-1978-43b0-9eee-be4f735f9969">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <ISAct>Write_only</ISAct>
+      <SelectedCom>SPI</SelectedCom>
+      <Enum>true</Enum>
+      <Estr>false</Estr>
+      <WriteRegister>49</WriteRegister>
+      <WriteData>131</WriteData>
+      <ReadRegister>0</ReadRegister>
+      <ExpectedRead>0</ExpectedRead>
+      <WriteDataStr />
+      <ExpectedReadStr />
+      <ReadLength>1</ReadLength>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">SPI Data Write Selftest</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.DataAnalyse" Id="ba3cd465-2a0d-4e1e-b557-808f06626ece">
+      <SelectedCom>SPI</SelectedCom>
+      <Register>114</Register>
+      <ReadLength>2</ReadLength>
+      <BitStart>0</BitStart>
+      <BitLength>16</BitLength>
+      <Signed>false</Signed>
+      <Equation>{R} /1.77</Equation>
+      <EngineeringUnits></EngineeringUnits>
+      <LowLimit>6</LowLimit>
+      <HighLimit>67</HighLimit>
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Accelerometer Axe X</Name>
+      <ChildTestSteps />
+      <OpenTap.Description>Bit 6 set on Register for lenght &gt;1</OpenTap.Description>
+    </TestStep>
+    <TestStep type="InterconnectIOBox.DataAnalyse" Id="6143e0c1-3fc5-4a59-9f5c-a6691b60ea57">
+      <SelectedCom>SPI</SelectedCom>
+      <Register>116</Register>
+      <ReadLength>2</ReadLength>
+      <BitStart>0</BitStart>
+      <BitLength>16</BitLength>
+      <Signed>true</Signed>
+      <Equation>{R} /1.77</Equation>
+      <EngineeringUnits></EngineeringUnits>
+      <LowLimit>-67</LowLimit>
+      <HighLimit>-6</HighLimit>
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Accelerometer Axe Y</Name>
+      <ChildTestSteps />
+      <OpenTap.Description>Bit 6 set on Register for lenght &gt;1</OpenTap.Description>
+    </TestStep>
+    <TestStep type="InterconnectIOBox.DataAnalyse" Id="f968d671-103d-4da9-b4a4-a968b9acc417">
+      <SelectedCom>SPI</SelectedCom>
+      <Register>118</Register>
+      <ReadLength>2</ReadLength>
+      <BitStart>0</BitStart>
+      <BitLength>16</BitLength>
+      <Signed>true</Signed>
+      <Equation>{R} /1.47</Equation>
+      <EngineeringUnits></EngineeringUnits>
+      <LowLimit>10</LowLimit>
+      <HighLimit>110</HighLimit>
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Accelerometer Axe Z</Name>
+      <ChildTestSteps />
+      <OpenTap.Description>Bit 6 set on Register for lenght &gt;1</OpenTap.Description>
+    </TestStep>
+    <TestStep type="InterconnectIOBox.RelayAction" Id="d7e9494f-af20-4929-abdb-0690d27833ab">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <RelayLPR1>NoAction</RelayLPR1>
+      <RelayLPR2>NoAction</RelayLPR2>
+      <RelayHPR1>NoAction</RelayHPR1>
+      <RelaySSR1>NoAction</RelaySSR1>
+      <Relay5VDUT>Open_And_Read</Relay5VDUT>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Removey 5VDC to Fixture</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.ClearSerialNumberStep" Id="bdcc889b-7bf1-4321-b775-5ac0113f9fb6">
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Clear Serial Number</Name>
+      <ChildTestSteps />
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="FTS_InterconnectIOBox" Version="^0.0.1-beta.22+d962e8d9" />
+  </Package.Dependencies>
+</TestPlan>

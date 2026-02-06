@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterStep" Id="94fd1bf9-87c0-4415-9161-60b56fa3865f" OpenTap.Visibility="Visible">
+      <SweepValues>
+        <SweepRow type="OpenTap.Plugins.BasicSteps.SweepRow">
+          <Enabled>true</Enabled>
+          <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>-10</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+        </SweepRow>
+        <SweepRow type="OpenTap.Plugins.BasicSteps.SweepRow">
+          <Enabled>true</Enabled>
+          <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>0</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+        </SweepRow>
+        <SweepRow type="OpenTap.Plugins.BasicSteps.SweepRow">
+          <Enabled>true</Enabled>
+          <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>50</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+        </SweepRow>
+        <SweepRow type="OpenTap.Plugins.BasicSteps.SweepRow">
+          <Enabled>true</Enabled>
+          <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>25</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+        </SweepRow>
+      </SweepValues>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Configuration \ Temperature</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Name Metadata="Step Name">Sweep {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.SetTemperatureStep" Id="ad0ccb27-4f0d-4912-acc2-3582fb1b45df">
+          <Chamber Source="OpenTap.InstrumentSettings">TEMP</Chamber>
+          <Temperature Parameter="Parameters \ Configuration \ Temperature" Scope="94fd1bf9-87c0-4415-9161-60b56fa3865f">25</Temperature>
+          <Humidity>50</Humidity>
+          <Name Metadata="Step Name">Set Temperature</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.ChargeStep" Id="cea81c85-eafb-4639-9fa9-29ecc320993e">
+          <Current>10</Current>
+          <Voltage>4.2</Voltage>
+          <TargetVoltage>4.1</TargetVoltage>
+          <MeasurementInterval>0.2</MeasurementInterval>
+          <PowerAnalyzer Source="OpenTap.InstrumentSettings">PSU</PowerAnalyzer>
+          <Dut Source="OpenTap.DutSettings">Bat</Dut>
+          <Name Metadata="Step Name">Charge</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.DischargeStep" Id="58e16d87-1ce5-455d-ad23-3fac8f442af7">
+          <Current>5</Current>
+          <Voltage>2.2</Voltage>
+          <TargetVoltage>3.1</TargetVoltage>
+          <MeasurementInterval>0.2</MeasurementInterval>
+          <PowerAnalyzer Source="OpenTap.InstrumentSettings">PSU</PowerAnalyzer>
+          <Dut Source="OpenTap.DutSettings">Bat</Dut>
+          <Name Metadata="Step Name">Discharge</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.RatingStep" Id="66b9618c-02df-4466-85d8-6cc7cf12c423">
+          <ChargeTime>
+            <PropertyName>OpenTap.Plugins.Demo.Battery.ChargeStep|ChargeTime</PropertyName>
+            <Step>cea81c85-eafb-4639-9fa9-29ecc320993e</Step>
+          </ChargeTime>
+          <DischargeTime>
+            <PropertyName>OpenTap.Plugins.Demo.Battery.DischargeStep|DischargeTime</PropertyName>
+            <Step>58e16d87-1ce5-455d-ad23-3fac8f442af7</Step>
+          </DischargeTime>
+          <MinBestLimit>6.5</MinBestLimit>
+          <MinBetterLimit>7</MinBetterLimit>
+          <Name Metadata="Step Name">Rating</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>25</Parameters_x0020__x005C__x0020_Configuration_x0020__x005C__x0020_Temperature>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="Demonstration" Version="^9.1.0+e75b352b" />
+  </Package.Dependencies>
+</TestPlan>

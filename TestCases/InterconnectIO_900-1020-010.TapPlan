@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="InterconnectIOBox.GetSerialNumberStep" Id="5a205d61-0ffa-4ddd-a664-cbfd67ce4f74">
+      <ExpectedRegex>^[\w\d-]+$</ExpectedRegex>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Get Serial Number</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.SelectSettingsStep" Id="b04a531d-7b5c-4213-9bff-aaff1b02e8a3">
+      <SettingsFile>TestSettings\Fixt-NoDut.TapSettings</SettingsFile>
+      <AltPath></AltPath>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">TAP Settings Selector</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.Basic" Id="4fa80ec5-5de5-4eb8-92fe-c3d38a70e353">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <EnableIdn>true</EnableIdn>
+      <IDNp>true</IDNp>
+      <ExpectedIdn>InterconnectIO</ExpectedIdn>
+      <EnableTst>false</EnableTst>
+      <TSTp>false</TSTp>
+      <ExpectedTst>OK</ExpectedTst>
+      <OpcCmd>false</OpcCmd>
+      <OpcQuery>false</OpcQuery>
+      <EnableRST>false</EnableRST>
+      <EnableCLS>false</EnableCLS>
+      <EnableWai>false</EnableWai>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">IDN? Basic Command</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.Basic" Id="22c2574a-9276-47b8-bd3a-ed8981b921af">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <EnableIdn>false</EnableIdn>
+      <IDNp>false</IDNp>
+      <ExpectedIdn>InterconnectIO</ExpectedIdn>
+      <EnableTst>true</EnableTst>
+      <TSTp>true</TSTp>
+      <ExpectedTst>OK</ExpectedTst>
+      <OpcCmd>false</OpcCmd>
+      <OpcQuery>false</OpcQuery>
+      <EnableRST>false</EnableRST>
+      <EnableCLS>false</EnableCLS>
+      <EnableWai>false</EnableWai>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Internal Selftest</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.SystemVersion" Id="006c66f6-4da3-4423-86a2-571aacd92d59">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <SystemV>1999.0</SystemV>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">System Version</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.Firmware" Id="e8eba417-bf6b-47c9-bca5-1a5419380408">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Master>1.1</Master>
+      <Slave>1.1</Slave>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Pico Firmware Version</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.Rcfgf" Id="9166a0f1-7e63-4cb3-821e-988a437523c6">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Name Metadata="Step Name">Read Full Configuration</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.Beeper" Id="6aef5540-2c3b-459e-a8fa-3ed8cb48d08c">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <Name Metadata="Step Name">Beeper</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.SysErr" Id="e56f92b3-c419-468c-b432-8f1ed6f9dd06">
+      <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+      <EnableCnt>true</EnableCnt>
+      <expectedCount>0</expectedCount>
+      <EnableLast>false</EnableLast>
+      <EnableAll>true</EnableAll>
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">System Error</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="InterconnectIOBox.ClearSerialNumberStep" Id="effc66a2-f94a-4ee0-bd06-80b2638eb7f2">
+      <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+      <Name Metadata="Step Name">Clear Serial Number</Name>
+      <ChildTestSteps />
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="FTS_InterconnectIOBox" Version="^0.0.1-beta.22+d962e8d9" />
+  </Package.Dependencies>
+</TestPlan>

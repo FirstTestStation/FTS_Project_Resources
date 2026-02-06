@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepLoopRange" Id="031f6ea7-af54-4e66-bee8-9902aeb14588" OpenTap.Visibility="Visible">
+      <SweepStart>1</SweepStart>
+      <SweepStop>5</SweepStop>
+      <SweepEnd>5</SweepEnd>
+      <SweepPoints>5</SweepPoints>
+      <SweepBehavior>Linear</SweepBehavior>
+      <SweepPropertyName>RunTimeMeanSecs;OpenTap.Plugins.Demo.ResultsAndTiming.TimeActivityStep</SweepPropertyName>
+      <Name Metadata="Step Name">Sweep Loop (Range)</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.Demo.ResultsAndTiming.TimeActivityStep" Id="95a85b1d-7787-46b9-83df-ad3216f1d23c">
+          <ResultName>TimeActivity</ResultName>
+          <MyDut Source="OpenTap.DutSettings">TimeDut</MyDut>
+          <MyInstrument Source="OpenTap.InstrumentSettings">TimeInst</MyInstrument>
+          <PrePlanRunTimeMeanSecs>0</PrePlanRunTimeMeanSecs>
+          <RunTimeMeanSecs>3</RunTimeMeanSecs>
+          <RunTimeStdDevSecs>0</RunTimeStdDevSecs>
+          <PostPlanRunTimeMeanSecs>0</PostPlanRunTimeMeanSecs>
+          <Name Metadata="Step Name">Time Activity</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="Demonstration" Version="^9.1.0+e75b352b" />
+  </Package.Dependencies>
+</TestPlan>

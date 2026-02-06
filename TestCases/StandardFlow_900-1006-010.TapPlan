@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.ParallelStep" Id="b515a696-4e7a-4980-9ec0-d2aed4a2cd0e" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">Parallel</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="1bcce17e-cd21-4875-a9d0-b50cd61ae382">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_A.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END A\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="b5c96312-d88b-4198-96d0-56711d6bf05e">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_B.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END B\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program B</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="edfead47-1325-49c6-aa6e-58ef61adfaa4">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_C.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END C\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program C</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="6cf63674-93f7-442d-ac1e-a792b07126d9" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">Sequence</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="2f4744c1-faee-4333-9224-3fda556f4841">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_A.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END A\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program A1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="28a541be-c395-4f28-b0ec-996ce6298d02">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_B.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END B\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program B1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="8dd132b5-fdba-4440-ba9b-a156d04f77e9">
+          <Application>cmd.exe</Application>
+          <Arguments>/C ptest_C.bat</Arguments>
+          <WorkingDirectory>RunProgram</WorkingDirectory>
+          <EnvironmentVariables />
+          <Timeout>0</Timeout>
+          <AddToLog>true</AddToLog>
+          <CheckExitCode>false</CheckExitCode>
+          <RegularExpressionPattern>
+            <Value>^\s*END C\s*$</Value>
+            <IsEnabled>true</IsEnabled>
+          </RegularExpressionPattern>
+          <VerdictOnMatch>Pass</VerdictOnMatch>
+          <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+          <ResultRegularExpressionPattern>
+            <Value>(.*)</Value>
+            <IsEnabled>false</IsEnabled>
+          </ResultRegularExpressionPattern>
+          <ResultName>Regex Result</ResultName>
+          <Behavior>GroupsAsDimensions</Behavior>
+          <DimensionTitles></DimensionTitles>
+          <Name Metadata="Step Name">Run Program C1</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+  </Package.Dependencies>
+</TestPlan>

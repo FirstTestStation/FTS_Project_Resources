@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.LogStep" Id="cdc26ac9-7e48-48f9-ab2b-bad8a5b319ca">
+      <LogMessage>Example to use Run Program</LogMessage>
+      <Severity>Warning</Severity>
+      <Name Metadata="Step Name">Log Output</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.ProcessStep" Id="514273fa-3947-4ad9-90a6-da2ddd608fda">
+      <Application>cmd.exe</Application>
+      <Arguments>/C TestFlag.bat</Arguments>
+      <WorkingDirectory>RunProgram</WorkingDirectory>
+      <EnvironmentVariables>
+        <EnvironmentVariable>
+          <Name>Test_Flag</Name>
+          <Value>12345</Value>
+        </EnvironmentVariable>
+      </EnvironmentVariables>
+      <Timeout>0</Timeout>
+      <AddToLog>true</AddToLog>
+      <LogHeader>RunProgram</LogHeader>
+      <CheckExitCode>true</CheckExitCode>
+      <RegularExpressionPattern>
+        <Value>12345</Value>
+        <IsEnabled>true</IsEnabled>
+      </RegularExpressionPattern>
+      <VerdictOnMatch>Pass</VerdictOnMatch>
+      <VerdictOnNoMatch>Fail</VerdictOnNoMatch>
+      <ResultRegularExpressionPattern>
+        <Value>(.*)</Value>
+        <IsEnabled>false</IsEnabled>
+      </ResultRegularExpressionPattern>
+      <ResultName>Regex Result</ResultName>
+      <Behavior>GroupsAsDimensions</Behavior>
+      <DimensionTitles></DimensionTitles>
+      <Name Metadata="Step Name">Run Program</Name>
+      <ChildTestSteps />
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.0+363a65a0" />
+  </Package.Dependencies>
+</TestPlan>

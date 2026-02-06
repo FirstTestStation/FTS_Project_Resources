@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterRangeStep" Id="1e706480-e0b0-43fa-b933-30d7190061ac" OpenTap.Visibility="Visible">
+      <SweepStart>5</SweepStart>
+      <SweepStop>10</SweepStop>
+      <SweepEnd>10</SweepEnd>
+      <SweepStep>1.25</SweepStep>
+      <SweepPoints>5</SweepPoints>
+      <SweepBehavior>Linear</SweepBehavior>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Power Supply \ Charge Current</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Power Supply \ Discharge Current</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Name Metadata="Step Name">Sweep Range {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.ChargeStep" Id="f719879e-33d4-4949-ae2c-e61f4297ca04">
+          <Current Parameter="Parameters \ Power Supply \ Charge Current" Scope="1e706480-e0b0-43fa-b933-30d7190061ac">2</Current>
+          <Voltage>4.2</Voltage>
+          <TargetVoltage>4.1</TargetVoltage>
+          <MeasurementInterval>0.2</MeasurementInterval>
+          <PowerAnalyzer Source="OpenTap.InstrumentSettings">PSU</PowerAnalyzer>
+          <Dut Source="OpenTap.DutSettings">Bat</Dut>
+          <Name Metadata="Step Name">Charge</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.DischargeStep" Id="d0cc0e64-d65a-47cb-ba5a-5836879cb5e7">
+          <Current Parameter="Parameters \ Power Supply \ Discharge Current" Scope="1e706480-e0b0-43fa-b933-30d7190061ac">2</Current>
+          <Voltage>2.2</Voltage>
+          <TargetVoltage>3.1</TargetVoltage>
+          <MeasurementInterval>0.2</MeasurementInterval>
+          <PowerAnalyzer Source="OpenTap.InstrumentSettings">PSU</PowerAnalyzer>
+          <Dut Source="OpenTap.DutSettings">Bat</Dut>
+          <Name Metadata="Step Name">Discharge</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.Demo.Battery.RatingStep" Id="70b828f7-af2b-4d11-9830-4404c29ab2c8">
+          <ChargeTime>
+            <PropertyName>OpenTap.Plugins.Demo.Battery.ChargeStep|ChargeTime</PropertyName>
+            <Step>f719879e-33d4-4949-ae2c-e61f4297ca04</Step>
+          </ChargeTime>
+          <DischargeTime>
+            <PropertyName>OpenTap.Plugins.Demo.Battery.DischargeStep|DischargeTime</PropertyName>
+            <Step>d0cc0e64-d65a-47cb-ba5a-5836879cb5e7</Step>
+          </DischargeTime>
+          <MinBestLimit>6.5</MinBestLimit>
+          <MinBetterLimit>7</MinBetterLimit>
+          <Name Metadata="Step Name">Rating</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Power_x0020_Supply_x0020__x005C__x0020_Charge_x0020_Current>2</Parameters_x0020__x005C__x0020_Power_x0020_Supply_x0020__x005C__x0020_Charge_x0020_Current>
+      <Parameters_x0020__x005C__x0020_Power_x0020_Supply_x0020__x005C__x0020_Discharge_x0020_Current>2</Parameters_x0020__x005C__x0020_Power_x0020_Supply_x0020__x005C__x0020_Discharge_x0020_Current>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.31.1+94621b0a" />
+    <Package Name="Demonstration" Version="^9.1.0+e75b352b" />
+  </Package.Dependencies>
+</TestPlan>
